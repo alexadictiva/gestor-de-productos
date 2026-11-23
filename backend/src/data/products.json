@@ -1,0 +1,402 @@
+[
+  {
+    "id": "1",
+    "nombre": "Cuaderno rayado A4",
+    "categoria": "Cuadernos",
+    "precio": 5800,
+    "stock": 24,
+    "descripcion": "80 hojas rayadas con tapa flexible."
+  },
+  {
+    "id": "2",
+    "nombre": "Cuaderno cuadriculado A4",
+    "categoria": "Cuadernos",
+    "precio": 5900,
+    "stock": 18,
+    "descripcion": "80 hojas con cuadrícula de 5 mm."
+  },
+  {
+    "id": "3",
+    "nombre": "Cuaderno punteado A5",
+    "categoria": "Cuadernos",
+    "precio": 7200,
+    "stock": 12,
+    "descripcion": "96 hojas punteadas para apuntes y diagramas."
+  },
+  {
+    "id": "4",
+    "nombre": "Anotador de bolsillo A6",
+    "categoria": "Cuadernos",
+    "precio": 2500,
+    "stock": 30,
+    "descripcion": "50 hojas lisas con espiral superior."
+  },
+  {
+    "id": "5",
+    "nombre": "Cuaderno universitario con separadores",
+    "categoria": "Cuadernos",
+    "precio": 11300,
+    "stock": 9,
+    "descripcion": "150 hojas rayadas divididas en cinco materias."
+  },
+  {
+    "id": "6",
+    "nombre": "Cuaderno de dibujo A4",
+    "categoria": "Cuadernos",
+    "precio": 6800,
+    "stock": 14,
+    "descripcion": "40 hojas lisas de 120 g/m²."
+  },
+  {
+    "id": "7",
+    "nombre": "Lápiz de grafito HB",
+    "categoria": "Escritura",
+    "precio": 650,
+    "stock": 80,
+    "descripcion": "Lápiz hexagonal de madera para escritura diaria."
+  },
+  {
+    "id": "8",
+    "nombre": "Lápiz de grafito 2B",
+    "categoria": "Escritura",
+    "precio": 820,
+    "stock": 42,
+    "descripcion": "Mina blanda para bocetos y sombreados."
+  },
+  {
+    "id": "9",
+    "nombre": "Portaminas 0,5 mm",
+    "categoria": "Escritura",
+    "precio": 3900,
+    "stock": 16,
+    "descripcion": "Portaminas con agarre de goma y borrador."
+  },
+  {
+    "id": "10",
+    "nombre": "Minas HB 0,5 mm",
+    "categoria": "Escritura",
+    "precio": 1300,
+    "stock": 37,
+    "descripcion": "Estuche con 12 minas de repuesto."
+  },
+  {
+    "id": "11",
+    "nombre": "Bolígrafo azul de punta fina",
+    "categoria": "Escritura",
+    "precio": 980,
+    "stock": 65,
+    "descripcion": "Bolígrafo de tinta azul con punta de 0,7 mm."
+  },
+  {
+    "id": "12",
+    "nombre": "Bolígrafo negro de tinta gel",
+    "categoria": "Escritura",
+    "precio": 1650,
+    "stock": 34,
+    "descripcion": "Bolígrafo retráctil con punta de 0,5 mm."
+  },
+  {
+    "id": "13",
+    "nombre": "Bolígrafo rojo",
+    "categoria": "Escritura",
+    "precio": 950,
+    "stock": 40,
+    "descripcion": "Bolígrafo de tinta roja con punta de 1 mm."
+  },
+  {
+    "id": "14",
+    "nombre": "Bolígrafo de cuatro colores",
+    "categoria": "Escritura",
+    "precio": 3500,
+    "stock": 11,
+    "descripcion": "Incluye tinta azul, negra, roja y verde."
+  },
+  {
+    "id": "15",
+    "nombre": "Corrector en cinta",
+    "categoria": "Escritura",
+    "precio": 2800,
+    "stock": 0,
+    "descripcion": "Cinta de corrección de 5 mm de ancho y 8 m de largo."
+  },
+  {
+    "id": "16",
+    "nombre": "Borrador blanco",
+    "categoria": "Escritura",
+    "precio": 720,
+    "stock": 51,
+    "descripcion": "Goma rectangular para borrar grafito."
+  },
+  {
+    "id": "17",
+    "nombre": "Sacapuntas doble con depósito",
+    "categoria": "Escritura",
+    "precio": 2100,
+    "stock": 27,
+    "descripcion": "Dos entradas para lápices estándar y gruesos."
+  },
+  {
+    "id": "18",
+    "nombre": "Resaltador amarillo",
+    "categoria": "Marcadores",
+    "precio": 1450,
+    "stock": 45,
+    "descripcion": "Resaltador fluorescente con punta biselada."
+  },
+  {
+    "id": "19",
+    "nombre": "Resaltador rosa pastel",
+    "categoria": "Marcadores",
+    "precio": 1580,
+    "stock": 29,
+    "descripcion": "Resaltador de tinta suave con punta biselada."
+  },
+  {
+    "id": "20",
+    "nombre": "Set de resaltadores pastel x 6",
+    "categoria": "Marcadores",
+    "precio": 7800,
+    "stock": 13,
+    "descripcion": "Seis colores para distinguir temas en tus apuntes."
+  },
+  {
+    "id": "21",
+    "nombre": "Marcadores de punta fina x 12",
+    "categoria": "Marcadores",
+    "precio": 10900,
+    "stock": 8,
+    "descripcion": "Marcadores de 0,4 mm para esquemas y mapas conceptuales."
+  },
+  {
+    "id": "22",
+    "nombre": "Marcador negro para pizarra",
+    "categoria": "Marcadores",
+    "precio": 2300,
+    "stock": 21,
+    "descripcion": "Marcador de borrado en seco con punta redonda."
+  },
+  {
+    "id": "23",
+    "nombre": "Lápices de colores x 12",
+    "categoria": "Dibujo",
+    "precio": 6500,
+    "stock": 22,
+    "descripcion": "Doce lápices de madera con mina de color."
+  },
+  {
+    "id": "24",
+    "nombre": "Lápices acuarelables x 12",
+    "categoria": "Dibujo",
+    "precio": 12400,
+    "stock": 7,
+    "descripcion": "Doce lápices de color que se pueden difuminar con agua."
+  },
+  {
+    "id": "25",
+    "nombre": "Regla transparente de 30 cm",
+    "categoria": "Geometría",
+    "precio": 1200,
+    "stock": 36,
+    "descripcion": "Regla plástica graduada en centímetros y milímetros."
+  },
+  {
+    "id": "26",
+    "nombre": "Escuadra de 45 grados",
+    "categoria": "Geometría",
+    "precio": 1500,
+    "stock": 20,
+    "descripcion": "Escuadra transparente con graduación de 15 cm."
+  },
+  {
+    "id": "27",
+    "nombre": "Transportador de 180 grados",
+    "categoria": "Geometría",
+    "precio": 1150,
+    "stock": 19,
+    "descripcion": "Transportador semicircular con doble escala."
+  },
+  {
+    "id": "28",
+    "nombre": "Compás metálico escolar",
+    "categoria": "Geometría",
+    "precio": 4900,
+    "stock": 10,
+    "descripcion": "Compás ajustable con mina de repuesto."
+  },
+  {
+    "id": "29",
+    "nombre": "Set de geometría x 4",
+    "categoria": "Geometría",
+    "precio": 5200,
+    "stock": 15,
+    "descripcion": "Incluye regla, transportador y dos escuadras."
+  },
+  {
+    "id": "30",
+    "nombre": "Carpeta A4 de tres anillos",
+    "categoria": "Organización",
+    "precio": 7900,
+    "stock": 17,
+    "descripcion": "Carpeta de tapa rígida para hojas perforadas."
+  },
+  {
+    "id": "31",
+    "nombre": "Carpeta A4 con elástico",
+    "categoria": "Organización",
+    "precio": 3450,
+    "stock": 25,
+    "descripcion": "Carpeta de plástico con solapas para guardar hojas sueltas."
+  },
+  {
+    "id": "32",
+    "nombre": "Separadores A4 x 6",
+    "categoria": "Organización",
+    "precio": 2600,
+    "stock": 28,
+    "descripcion": "Seis divisores de colores con pestañas."
+  },
+  {
+    "id": "33",
+    "nombre": "Fundas transparentes A4 x 10",
+    "categoria": "Organización",
+    "precio": 2950,
+    "stock": 32,
+    "descripcion": "Diez fundas perforadas para proteger documentos."
+  },
+  {
+    "id": "34",
+    "nombre": "Archivador acordeón A4",
+    "categoria": "Organización",
+    "precio": 9600,
+    "stock": 6,
+    "descripcion": "Archivador con 12 compartimientos y cierre elástico."
+  },
+  {
+    "id": "35",
+    "nombre": "Cartuchera de tela",
+    "categoria": "Organización",
+    "precio": 7400,
+    "stock": 14,
+    "descripcion": "Cartuchera con un compartimiento y cierre de cremallera."
+  },
+  {
+    "id": "36",
+    "nombre": "Planificador semanal",
+    "categoria": "Organización",
+    "precio": 6200,
+    "stock": 0,
+    "descripcion": "Bloc de 52 hojas sin fecha para planificar la semana."
+  },
+  {
+    "id": "37",
+    "nombre": "Fichas de estudio rayadas x 100",
+    "categoria": "Papel y notas",
+    "precio": 3900,
+    "stock": 31,
+    "descripcion": "Cien tarjetas de 10 x 15 cm para repasar conceptos."
+  },
+  {
+    "id": "38",
+    "nombre": "Notas adhesivas amarillas",
+    "categoria": "Papel y notas",
+    "precio": 2200,
+    "stock": 44,
+    "descripcion": "Bloc de 100 notas adhesivas de 76 x 76 mm."
+  },
+  {
+    "id": "39",
+    "nombre": "Banderitas adhesivas x 125",
+    "categoria": "Papel y notas",
+    "precio": 2750,
+    "stock": 33,
+    "descripcion": "Banderitas de cinco colores para marcar páginas."
+  },
+  {
+    "id": "40",
+    "nombre": "Resma de papel A4 x 500",
+    "categoria": "Papel y notas",
+    "precio": 12900,
+    "stock": 23,
+    "descripcion": "500 hojas blancas de 75 g/m²."
+  },
+  {
+    "id": "41",
+    "nombre": "Repuesto de hojas rayadas A4",
+    "categoria": "Papel y notas",
+    "precio": 4900,
+    "stock": 38,
+    "descripcion": "100 hojas rayadas y perforadas para carpeta."
+  },
+  {
+    "id": "42",
+    "nombre": "Repuesto de hojas cuadriculadas A4",
+    "categoria": "Papel y notas",
+    "precio": 5100,
+    "stock": 35,
+    "descripcion": "100 hojas cuadriculadas y perforadas para carpeta."
+  },
+  {
+    "id": "43",
+    "nombre": "Cartulinas de colores x 10",
+    "categoria": "Papel y notas",
+    "precio": 4600,
+    "stock": 16,
+    "descripcion": "Diez cartulinas A4 para trabajos y presentaciones."
+  },
+  {
+    "id": "44",
+    "nombre": "Pegamento en barra de 20 g",
+    "categoria": "Accesorios",
+    "precio": 2100,
+    "stock": 30,
+    "descripcion": "Adhesivo lavable para papel y cartulina."
+  },
+  {
+    "id": "45",
+    "nombre": "Tijera escolar de punta redonda",
+    "categoria": "Accesorios",
+    "precio": 2500,
+    "stock": 22,
+    "descripcion": "Tijera de 13 cm con mango plástico."
+  },
+  {
+    "id": "46",
+    "nombre": "Cinta adhesiva transparente",
+    "categoria": "Accesorios",
+    "precio": 1400,
+    "stock": 41,
+    "descripcion": "Rollo de 18 mm de ancho y 25 m de largo."
+  },
+  {
+    "id": "47",
+    "nombre": "Engrapadora de escritorio",
+    "categoria": "Accesorios",
+    "precio": 6900,
+    "stock": 8,
+    "descripcion": "Engrapadora para hasta 20 hojas con grapas 24/6."
+  },
+  {
+    "id": "48",
+    "nombre": "Clips metálicos x 100",
+    "categoria": "Accesorios",
+    "precio": 1750,
+    "stock": 26,
+    "descripcion": "Caja con 100 clips de 28 mm."
+  },
+  {
+    "id": "49",
+    "nombre": "Calculadora científica",
+    "categoria": "Accesorios",
+    "precio": 25900,
+    "stock": 5,
+    "descripcion": "Calculadora con funciones trigonométricas, potencias y fracciones."
+  },
+  {
+    "id": "50",
+    "nombre": "Pizarra blanca A4",
+    "categoria": "Accesorios",
+    "precio": 8700,
+    "stock": 0,
+    "descripcion": "Pizarra portátil de borrado en seco con marcador incluido."
+  }
+]

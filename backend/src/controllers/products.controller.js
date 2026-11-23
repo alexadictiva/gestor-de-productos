@@ -1,0 +1,81 @@
+import {
+  getAllProductsService,
+  getProductByFilterService,
+  createNewProductService,
+  deleteProductService,
+} from "./../services/products.services.js";
+
+export const getAllProductsController = (req, res) => {
+  console.log("Controlador q trae todos los productos");
+  res.status(200).json(getAllProductsService());
+};
+
+export const getProductByFilterController = (req, res) => {
+  console.log("Controlador q trae el producto con tal Id");
+  const productId = req.params.id;
+
+  if (productId) {
+    res.status(200).json(getProductByFilterService(productId));
+  } else {
+    res.status(404).json({
+      error: "404 error",
+      message: "Producto no encontrado",
+    });
+  }
+};
+
+export const createNewProductController = (req, res) => {
+  //capturo la informacion q viene en el body y la desestructuro
+  const { nombre, categoria, precio, stock, descripcion } = req.body;
+
+  //trato la data para ver si está bien y sanitizarla
+  if (nombre.trim() == "") {
+    return res.status(400).json({
+      error: "400",
+      message: "El nombre del producto no puede estar vacio.",
+    });
+  }
+
+  if (categoria.trim() == "") {
+    return res.status(400).json({
+      error: "400",
+      message: "La categoría no puede estar vacia.",
+    });
+  }
+
+  if (descripcion.trim() == "") {
+    return res.status(400).json({
+      error: "400",
+      message: "La descripción del producto es obligatoria.",
+    });
+  }
+
+  if (precio <= 0) {
+    return res.status(400).json({
+      error: "400",
+      message: "El precio no puede ser 0 ni menor a 0.",
+    });
+  }
+
+  if (stock < 0) {
+    return res.status(400).json({
+      error: "400",
+      message: "El stock no puede ser menor a 0.",
+    });
+  }
+
+  //si todo está bien, devuelvo la respuesta exitosa
+  return res
+    .status(201)
+    .json(
+      createNewProductService(nombre, categoria, precio, stock, descripcion),
+    );
+};
+
+export const deleteProductController = (req, res) => {
+  const productId = req.params.id;
+
+  if (productId) {
+    res.status(200).json(deleteProductService(productId));
+  }
+};
