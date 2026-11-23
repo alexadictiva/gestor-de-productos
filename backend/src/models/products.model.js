@@ -14,12 +14,11 @@ export function getAllProductsModel() {
 
 // Método para filtrar productos por id
 export function getProductByFilterModel(productId) {
-  const data = fs.readFileSync(dataPath, "utf-8");
-  const coincidencia = data.filter((product) => {
-    return product.id == productId;
-  });
+  const products = getAllProductsModel();
 
-  return coincidencia;
+  return products.find((product) => {
+    return String(product.id) == productId;
+  });
 }
 
 //Método para crear un nuevo producto y alterar el archivo .json
@@ -31,16 +30,21 @@ export function createNewProductModel(
   descripcion,
 ) {
   const todosLosProductos = getAllProductsModel();
-  todosLosProductos.push({
+
+  //el nuevo producto lo guardo en una variable para poder devolverlo en la respuesta si se creó bien
+  const nuevoProducto = {
     id: randomUUID(),
     nombre,
     categoria,
     precio,
     stock,
     descripcion,
-  });
+  };
 
-  fs.writeFileSync(dataPath, JSON.stringify(getAllProductsModel, null, 2));
+  todosLosProductos.push(nuevoProducto);
+  fs.writeFileSync(dataPath, JSON.stringify(todosLosProductos, null, 2));
+
+  return nuevoProducto;
 }
 
 //Método para eliminar un producto de la data
