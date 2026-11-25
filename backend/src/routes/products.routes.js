@@ -6,6 +6,7 @@ import {
   getProductByFilterController,
   getProductByCategoryController,
   createNewProductController,
+  updateProductController,
   deleteProductController,
 } from "./../controllers/products.controller.js";
 
@@ -27,6 +28,8 @@ router.get("/categoria/:categoria", getProductByCategoryController)
 // POST /api/products/create recibe en el cuerpo (body) de la petición la información sobre el nuevo
 // producto para ser guardado en el servicio de datos en la nube.
 router.post("/create", createNewProductController);
+
+router.patch("/update/:id", updateProductController)
 
 // DELETE /api/products/:id elimina el producto con el ID indicado.
 router.delete("/:id", deleteProductController);

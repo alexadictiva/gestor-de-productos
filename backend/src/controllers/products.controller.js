@@ -4,6 +4,7 @@ import {
   getProductByNameService,
   getProductByCategoryService,
   createNewProductService,
+  updateProductService,
   deleteProductService,
 } from "./../services/products.services.js";
 
@@ -29,7 +30,7 @@ export const getProductByCategoryController = (req, res) => {
   const productCategory = req.params.categoria;
   const product = getProductByCategoryService(productCategory);
   
-  console.log("product", product);
+  //console.log("product", product);
 
   if (product) {
     //si el servicio a traves del find encuentra un elemento devuelve el objeto del producto
@@ -106,6 +107,12 @@ export const createNewProductController = (req, res) => {
       createNewProductService(nombre, categoria, precio, stock, descripcion),
     );
 };
+
+export const updateProductController = (req, res) =>{
+  const id = req.params.id
+  const { nombre, categoria, precio, stock, descripcion } = req.body;
+  return res.status(201).json(updateProductService(id, nombre, categoria, precio, stock, descripcion))
+}
 
 export const deleteProductController = (req, res) => {
   const productId = req.params.id;

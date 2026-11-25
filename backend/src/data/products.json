@@ -1,10 +1,10 @@
 [
   {
     "id": "1",
-    "nombre": "Cuaderno rayado A4",
+    "nombre": "Cuaderno rayado oficio",
     "categoria": "Cuadernos",
     "precio": 5800,
-    "stock": 24,
+    "stock": 12,
     "descripcion": "80 hojas rayadas con tapa flexible."
   },
   {

@@ -26,7 +26,7 @@ export function getProductByNameModel(productName) {
   const products = getAllProductsModel();
 
   //normalizo lo que quiero buscar
-  const busqueda = productName.trim().toLowerCase()
+  const busqueda = productName.trim().toLowerCase();
 
   return products.filter((product) => {
     //devuelveme los productos q coincidan con la busqueda, tambien normalizado
@@ -39,7 +39,7 @@ export function getProductByCategoryModel(productCategory) {
   const products = getAllProductsModel();
 
   //normalizo lo que quiero buscar
-  const busqueda = productCategory.trim().toLowerCase()
+  const busqueda = productCategory.trim().toLowerCase();
 
   return products.filter((product) => {
     //devuelveme los productos q coincidan con la busqueda, tambien normalizado
@@ -71,6 +71,34 @@ export function createNewProductModel(
   fs.writeFileSync(dataPath, JSON.stringify(todosLosProductos, null, 2));
 
   return nuevoProducto;
+}
+
+export function updateProductModel(
+  productId,
+  nombre,
+  categoria,
+  precio,
+  stock,
+  descripcion
+) {
+  const products = getAllProductsModel();
+
+  const aCambiar = products.map((product) => {
+    if (product.id == productId) {
+      return {
+        ...product,
+        nombre: nombre == undefined ? product.nombre : nombre, //si no llega un valor entonces dejo el q estaba
+        categoria: categoria == undefined ? product.categoria : categoria,
+        precio: precio == undefined ? product.precio : precio,
+        stock: stock == undefined ? product.stock : stock,
+        descripcion: descripcion == undefined ? product.descripcion : descripcion,
+      };
+    }
+    return product
+  });
+
+  fs.writeFileSync(dataPath, JSON.stringify(aCambiar, null, 2));
+  return aCambiar
 }
 
 //Método para eliminar un producto de la data

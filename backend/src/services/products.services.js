@@ -8,14 +8,14 @@ export const getProductByFilterService = (id) => {
   return productsModel.getProductByFilterModel(id);
 };
 
-export const getProductByNameService = (nombre)=>{
-  return productsModel.getProductByNameModel(nombre)
-}
+export const getProductByNameService = (nombre) => {
+  return productsModel.getProductByNameModel(nombre);
+};
 
-export const getProductByCategoryService = (categoria)=>{
-  console.log(productsModel.getProductByCategoryModel(categoria))
-  return productsModel.getProductByCategoryModel(categoria)
-}
+export const getProductByCategoryService = (categoria) => {
+  console.log(productsModel.getProductByCategoryModel(categoria));
+  return productsModel.getProductByCategoryModel(categoria);
+};
 
 export const createNewProductService = (
   nombre,
@@ -25,6 +25,24 @@ export const createNewProductService = (
   descripcion,
 ) => {
   return productsModel.createNewProductModel(
+    nombre,
+    categoria,
+    precio,
+    stock,
+    descripcion,
+  );
+};
+
+export const updateProductService = (
+  id,
+  nombre,
+  categoria,
+  precio,
+  stock,
+  descripcion,
+) => {
+  return productsModel.updateProductModel(
+    id,
     nombre,
     categoria,
     precio,
