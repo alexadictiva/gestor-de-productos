@@ -8,6 +8,15 @@ export const getProductByFilterService = (id) => {
   return productsModel.getProductByFilterModel(id);
 };
 
+export const getProductByNameService = (nombre)=>{
+  return productsModel.getProductByNameModel(nombre)
+}
+
+export const getProductByCategoryService = (categoria)=>{
+  console.log(productsModel.getProductByCategoryModel(categoria))
+  return productsModel.getProductByCategoryModel(categoria)
+}
+
 export const createNewProductService = (
   nombre,
   categoria,

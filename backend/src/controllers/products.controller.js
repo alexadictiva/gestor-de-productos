@@ -1,25 +1,60 @@
 import {
   getAllProductsService,
   getProductByFilterService,
+  getProductByNameService,
+  getProductByCategoryService,
   createNewProductService,
   deleteProductService,
 } from "./../services/products.services.js";
 
 export const getAllProductsController = (req, res) => {
-  console.log("Controlador q trae todos los productos");
-  res.status(200).json(getAllProductsService());
+  const nombre = req.query.nombre;
+
+  if (nombre == undefined) {
+    return res.status(200).json(getAllProductsService());
+  }
+
+  const resultados = getProductByNameService(nombre);
+
+  if (resultados.length == 0) {
+    return res.status(404).json({
+      message: "No se encontraron productos con ese nombre",
+    });
+  }
+
+  return res.status(200).json(resultados);
+};
+
+export const getProductByCategoryController = (req, res) => {
+  const productCategory = req.params.categoria;
+  const product = getProductByCategoryService(productCategory);
+  
+  console.log("product", product);
+
+  if (product) {
+    //si el servicio a traves del find encuentra un elemento devuelve el objeto del producto
+    res.status(200).json(product);
+  } else {
+    //si el servicio a traves del find NO encuentra un elemento devuelve undefined
+    res.status(404).json({
+      error: "404 error",
+      message: "Categoria de producto no encontrado",
+    });
+  }
 };
 
 export const getProductByFilterController = (req, res) => {
-  console.log("Controlador q trae el producto con tal Id");
   const productId = req.params.id;
+  const product = getProductByFilterService(productId);
 
-  if (productId) {
-    res.status(200).json(getProductByFilterService(productId));
+  if (product) {
+    //si el servicio a traves del find encuentra un elemento devuelve el objeto del producto
+    res.status(200).json(product);
   } else {
+    //si el servicio a traves del find NO encuentra un elemento devuelve undefined
     res.status(404).json({
       error: "404 error",
-      message: "Producto no encontrado",
+      message: "ID Producto no encontrado",
     });
   }
 };

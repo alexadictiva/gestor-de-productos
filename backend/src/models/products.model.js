@@ -21,6 +21,32 @@ export function getProductByFilterModel(productId) {
   });
 }
 
+// Método para filtrar productos por nombre
+export function getProductByNameModel(productName) {
+  const products = getAllProductsModel();
+
+  //normalizo lo que quiero buscar
+  const busqueda = productName.trim().toLowerCase()
+
+  return products.filter((product) => {
+    //devuelveme los productos q coincidan con la busqueda, tambien normalizado
+    return product.nombre.toLowerCase().includes(busqueda);
+  });
+}
+
+// Método para filtrar productos por categoria
+export function getProductByCategoryModel(productCategory) {
+  const products = getAllProductsModel();
+
+  //normalizo lo que quiero buscar
+  const busqueda = productCategory.trim().toLowerCase()
+
+  return products.filter((product) => {
+    //devuelveme los productos q coincidan con la busqueda, tambien normalizado
+    return product.categoria.toLowerCase().includes(busqueda);
+  });
+}
+
 //Método para crear un nuevo producto y alterar el archivo .json
 export function createNewProductModel(
   nombre,
@@ -49,10 +75,19 @@ export function createNewProductModel(
 
 //Método para eliminar un producto de la data
 export function deleteProductModel(productId) {
-  const data = fs.readFileSync(dataPath, "utf-8");
-  const productosRestantes = data.filter((product) => {
-    return product.id != productId;
+  //re uso la funcion q me da todos los productos
+  const products = getAllProductsModel();
+
+  //devuelvo todos los productos menos el q es igual al id q pasé por param
+  const productsUpdated = products.filter((product) => {
+    return String(product.id) != productId;
   });
 
-  return productosRestantes;
+  const productoEliminated = products.filter((product) => {
+    return String(product.id) == productId;
+  });
+
+  fs.writeFileSync(dataPath, JSON.stringify(productsUpdated, null, 2));
+
+  return productoEliminated;
 }

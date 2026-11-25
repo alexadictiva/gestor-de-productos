@@ -392,19 +392,19 @@
     "descripcion": "Calculadora con funciones trigonométricas, potencias y fracciones."
   },
   {
-    "id": "50",
-    "nombre": "Pizarra blanca A4",
-    "categoria": "Accesorios",
-    "precio": 8700,
-    "stock": 0,
-    "descripcion": "Pizarra portátil de borrado en seco con marcador incluido."
-  },
-  {
     "id": "baca78cd-b850-4623-a97f-675ee8c372e9",
     "nombre": "Libreta de estudio",
     "categoria": "Cuadernos",
     "precio": 4500,
     "stock": 10,
     "descripcion": "una libretita linda"
+  },
+  {
+    "id": "064b73c0-b68d-4d87-88f9-3a335be20be2",
+    "nombre": "Pizarra blanca A4",
+    "categoria": "Accesorios",
+    "precio": 8700,
+    "stock": 0,
+    "descripcion": "Pizarra portátil de borrado en seco con marcador incluido."
   }
 ]

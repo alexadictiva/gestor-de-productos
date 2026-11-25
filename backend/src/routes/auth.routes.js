@@ -9,7 +9,7 @@ const router = express.Router();
 //POST /auth/login recibe las credenciales de usuario en el cuerpo (body) de la petición y devuelve el Bearer token
 // si son válidas o un error de autenticación en caso contrario.
 
-router.post("/", (req, res) => {
+router.post("/login", (req, res) => {
   res.status(201).json(req.body)
 });
 

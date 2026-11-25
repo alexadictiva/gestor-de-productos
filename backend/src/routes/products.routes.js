@@ -4,6 +4,7 @@ import express from "express";
 import {
   getAllProductsController,
   getProductByFilterController,
+  getProductByCategoryController,
   createNewProductController,
   deleteProductController,
 } from "./../controllers/products.controller.js";
@@ -19,9 +20,13 @@ router.get("/", getAllProductsController);
 //GET /api/products/:id devuelve el producto con el ID indicado.
 router.get("/:id", getProductByFilterController);
 
+//GET /api/products/:id devuelve los productos por categoria
+router.get("/categoria/:categoria", getProductByCategoryController)
+
+
 // POST /api/products/create recibe en el cuerpo (body) de la petición la información sobre el nuevo
 // producto para ser guardado en el servicio de datos en la nube.
-router.post("/", createNewProductController);
+router.post("/create", createNewProductController);
 
 // DELETE /api/products/:id elimina el producto con el ID indicado.
 router.delete("/:id", deleteProductController);
