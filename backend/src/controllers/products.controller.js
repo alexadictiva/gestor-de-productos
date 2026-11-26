@@ -29,7 +29,7 @@ export const getAllProductsController = (req, res) => {
 export const getProductByCategoryController = (req, res) => {
   const productCategory = req.params.categoria;
   const product = getProductByCategoryService(productCategory);
-  
+
   //console.log("product", product);
 
   if (product) {
@@ -108,11 +108,15 @@ export const createNewProductController = (req, res) => {
     );
 };
 
-export const updateProductController = (req, res) =>{
-  const id = req.params.id
+export const updateProductController = (req, res) => {
+  const id = req.params.id;
   const { nombre, categoria, precio, stock, descripcion } = req.body;
-  return res.status(201).json(updateProductService(id, nombre, categoria, precio, stock, descripcion))
-}
+  return res
+    .status(201)
+    .json(
+      updateProductService(id, nombre, categoria, precio, stock, descripcion),
+    );
+};
 
 export const deleteProductController = (req, res) => {
   const productId = req.params.id;

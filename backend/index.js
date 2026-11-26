@@ -12,7 +12,7 @@ app.use(express.json());
 //Configura CORS para habilitar las peticiones de origen cruzado, así las aplicaciones Frontend de la empresa pueden consultar al servicio sin problemas.
 const corsOptions = {
   origin: ["http://localhost:5173"],
-  methods: ["GET", "PUT", "POST", "DELETE"],
+  methods: ["GET", "PATCH", "POST", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credencial: true,
 };
