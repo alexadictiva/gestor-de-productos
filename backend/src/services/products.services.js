@@ -1,30 +1,30 @@
 import * as productsModel from "./../models/products.model.js";
 
-export const getAllProductsService = () => {
-  return productsModel.getAllProductsModel();
+export const getAllProductsService = async () => {
+  return await productsModel.getAllProductsModel();
 };
 
-export const getProductByFilterService = (id) => {
-  return productsModel.getProductByFilterModel(id);
+export const getProductByFilterService = async(id) => {
+  return await productsModel.getProductByFilterModel(id);
 };
 
-export const getProductByNameService = (nombre) => {
-  return productsModel.getProductByNameModel(nombre);
+export const getProductByNameService = async(nombre) => {
+  return await productsModel.getProductByNameModel(nombre);
 };
 
-export const getProductByCategoryService = (categoria) => {
+export const getProductByCategoryService = async(categoria) => {
   console.log(productsModel.getProductByCategoryModel(categoria));
-  return productsModel.getProductByCategoryModel(categoria);
+  return await productsModel.getProductByCategoryModel(categoria);
 };
 
-export const createNewProductService = (
+export const createNewProductService = async (
   nombre,
   categoria,
   precio,
   stock,
   descripcion,
 ) => {
-  return productsModel.createNewProductModel(
+  return await productsModel.createNewProductModel(
     nombre,
     categoria,
     precio,
@@ -33,7 +33,7 @@ export const createNewProductService = (
   );
 };
 
-export const updateProductService = (
+export const updateProductService = async (
   id,
   nombre,
   categoria,
@@ -41,7 +41,7 @@ export const updateProductService = (
   stock,
   descripcion,
 ) => {
-  return productsModel.updateProductModel(
+  return await productsModel.updateProductModel(
     id,
     nombre,
     categoria,
@@ -51,6 +51,6 @@ export const updateProductService = (
   );
 };
 
-export const deleteProductService = (id) => {
-  return productsModel.deleteProductModel(id);
+export const deleteProductService = async (id) => {
+  return await productsModel.deleteProductModel(id);
 };

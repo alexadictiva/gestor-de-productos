@@ -1,121 +1,101 @@
-import fs from "fs";
-import path from "path";
 import { randomUUID } from "crypto";
 
-const __dirname = import.meta.dirname;
-
-const dataPath = path.join(__dirname, "./../data/products.json");
+import { db } from "../data/data.js";
+import {
+  collection,
+  getDocs,
+  getDoc,
+  addDoc,
+  deleteDoc,
+  doc,
+} from "firebase/firestore";
+const productsCollection = collection(db, "products");
 
 // Método para obtener todos los productos
-export function getAllProductsModel() {
-  const data = fs.readFileSync(dataPath, "utf-8");
-  return JSON.parse(data);
+export async function getAllProductsModel() {
+  try {
+    const querySnapshot = await getDocs(productsCollection); //traeme una captura de los documentos de la coleccion de mi base de datos llamada "products"
+    return querySnapshot.docs.map((doc) => {
+      return { id: doc.id, ...doc.data };
+    });
+  } catch (error) {
+    console.error(`Error obteniendo la coleccion de PRODUCTS`, error);
+    throw error;
+  }
 }
 
 // Método para filtrar productos por id
-export function getProductByFilterModel(productId) {
-  const products = getAllProductsModel();
+export async function getProductByFilterModel(productId) {
+  const docRef = doc(db, "products", productId);
+  const docSnap = await getDoc(docRef);
 
-  return products.find((product) => {
-    return String(product.id) == productId;
-  });
+  if (docSnap.exists()) {
+    return { id: docSnap.id, ...docSnap.data() };
+  } else {
+    return null;
+  }
 }
 
 // Método para filtrar productos por nombre
-export function getProductByNameModel(productName) {
-  const products = getAllProductsModel();
+export async function getProductByNameModel(productName) {
+  const docRef = doc(db, "products", productName);
+  const docSnap = await getDoc(docRef);
 
-  //normalizo lo que quiero buscar
-  const busqueda = productName.trim().toLowerCase();
-
-  return products.filter((product) => {
-    //devuelveme los productos q coincidan con la busqueda, tambien normalizado
-    return product.nombre.toLowerCase().includes(busqueda);
-  });
+  if (docSnap.exists()) {
+    return { id: docSnap.nombre, ...docSnap.data() };
+  } else {
+    return null;
+  }
 }
 
 // Método para filtrar productos por categoria
-export function getProductByCategoryModel(productCategory) {
-  const products = getAllProductsModel();
+export async function getProductByCategoryModel(productCategory) {
+  const docRef = doc(db, "products", productCategory);
+  const docSnap = await getDoc(docRef);
 
-  //normalizo lo que quiero buscar
-  const busqueda = productCategory.trim().toLowerCase();
-
-  return products.filter((product) => {
-    //devuelveme los productos q coincidan con la busqueda, tambien normalizado
-    return product.categoria.toLowerCase().includes(busqueda);
-  });
+  if (docSnap.exists()) {
+    return { id: docSnap.categoria, ...docSnap.data() };
+  }
 }
 
 //Método para crear un nuevo producto y alterar el archivo .json
-export function createNewProductModel(
+export async function createNewProductModel(
   nombre,
   categoria,
   precio,
   stock,
   descripcion,
 ) {
-  const todosLosProductos = getAllProductsModel();
+  const new_product = { nombre, categoria, precio, stock, descripcion };
+  const docRef = await addDoc(productsCollection, new_product);
 
-  //el nuevo producto lo guardo en una variable para poder devolverlo en la respuesta si se creó bien
-  const nuevoProducto = {
-    id: randomUUID(),
-    nombre,
-    categoria,
-    precio,
-    stock,
-    descripcion,
+  return {
+    id: docRef.id,
+    ...new_product,
   };
-
-  todosLosProductos.push(nuevoProducto);
-  fs.writeFileSync(dataPath, JSON.stringify(todosLosProductos, null, 2));
-
-  return nuevoProducto;
 }
 
-export function updateProductModel(
+export async function updateProductModel(
   productId,
   nombre,
   categoria,
   precio,
   stock,
-  descripcion
+  descripcion,
 ) {
-  const products = getAllProductsModel();
+  const productoRef = doc(productsCollection, productId);
+  const cambios = {};
 
-  const aCambiar = products.map((product) => {
-    if (product.id == productId) {
-      return {
-        ...product,
-        nombre: nombre == undefined ? product.nombre : nombre, //si no llega un valor entonces dejo el q estaba
-        categoria: categoria == undefined ? product.categoria : categoria,
-        precio: precio == undefined ? product.precio : precio,
-        stock: stock == undefined ? product.stock : stock,
-        descripcion: descripcion == undefined ? product.descripcion : descripcion,
-      };
-    }
-    return product
-  });
+  if (nombre !== undefined) cambios.nombre = nombre;
+  if (categoria !== undefined) cambios.categoria = categoria;
+  if (precio !== undefined) cambios.precio = precio;
+  if (stock !== undefined) cambios.stock = stock;
+  if (descripcion !== undefined) cambios.descripcion = descripcion;
 
-  fs.writeFileSync(dataPath, JSON.stringify(aCambiar, null, 2));
-  return aCambiar
+  await updateDoc(productoRef, cambios);
 }
 
 //Método para eliminar un producto de la data
-export function deleteProductModel(productId) {
-  //re uso la funcion q me da todos los productos
-  const products = getAllProductsModel();
-
-  //devuelvo todos los productos menos el q es igual al id q pasé por param
-  const productsUpdated = products.filter((product) => {
-    return String(product.id) != productId;
-  });
-
-  const productoEliminated = products.filter((product) => {
-    return String(product.id) == productId;
-  });
-
-  fs.writeFileSync(dataPath, JSON.stringify(productsUpdated, null, 2));
-
-  return productoEliminated;
+export async function deleteProductModel(productId) {
+  return await deleteDoc(doc(productsCollection, productId));
 }
