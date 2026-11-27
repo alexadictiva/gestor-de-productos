@@ -6,6 +6,7 @@ import {
   getDocs,
   getDoc,
   addDoc,
+  updateDoc,
   deleteDoc,
   doc,
 } from "firebase/firestore";
@@ -16,7 +17,7 @@ export async function getAllProductsModel() {
   try {
     const querySnapshot = await getDocs(productsCollection); //traeme una captura de los documentos de la coleccion de mi base de datos llamada "products"
     return querySnapshot.docs.map((doc) => {
-      return { id: doc.id, ...doc.data };
+      return { id: doc.id, ...doc.data() };
     });
   } catch (error) {
     console.error(`Error obteniendo la coleccion de PRODUCTS`, error);
@@ -38,24 +39,22 @@ export async function getProductByFilterModel(productId) {
 
 // Método para filtrar productos por nombre
 export async function getProductByNameModel(productName) {
-  const docRef = doc(db, "products", productName);
-  const docSnap = await getDoc(docRef);
+  const productos = await getAllProductsModel();
+  const busqueda = productName.trim().toLowerCase();
 
-  if (docSnap.exists()) {
-    return { id: docSnap.nombre, ...docSnap.data() };
-  } else {
-    return null;
-  }
+  return productos.filter((product) => {
+    return product.nombre.toLowerCase().includes(busqueda);
+  });
 }
 
 // Método para filtrar productos por categoria
 export async function getProductByCategoryModel(productCategory) {
-  const docRef = doc(db, "products", productCategory);
-  const docSnap = await getDoc(docRef);
+  const productos = await getAllProductsModel();
+  const busqueda = productCategory.trim().toLowerCase();
 
-  if (docSnap.exists()) {
-    return { id: docSnap.categoria, ...docSnap.data() };
-  }
+  return productos.filter((product) => {
+    return product.categoria.toLowerCase().includes(busqueda);
+  });
 }
 
 //Método para crear un nuevo producto y alterar el archivo .json

@@ -13,7 +13,6 @@ export const getProductByNameService = async(nombre) => {
 };
 
 export const getProductByCategoryService = async(categoria) => {
-  console.log(productsModel.getProductByCategoryModel(categoria));
   return await productsModel.getProductByCategoryModel(categoria);
 };
 
