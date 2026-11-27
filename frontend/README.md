@@ -31,11 +31,11 @@ Cambia el puerto si tu servidor usa otro. Tu API debe permitir el origen real de
 
 | Método y ruta | Cuerpo | Respuesta esperada |
 | --- | --- | --- |
-| `POST /auth/login` | `{ "email": "demo@example.com", "password": "..." }` | `200` y `{ "token": "..." }`. También acepta `{ "data": { "token": "..." } }` o un token como cadena JSON. |
+| `POST /api/auth/login` | `{ "user": "usuario-demo", "password": "..." }` | `200` y `{ "token": "..." }`. También acepta `{ "data": { "token": "..." } }` o un token como cadena JSON. |
 | `GET /api/products` | — | `200` y un arreglo de productos, directo o bajo `data`. Usa `[]` si el catálogo está vacío. |
 | `GET /api/products/:id` | — | `200` y un producto, directo o bajo `data`. |
 | `POST /api/products/create` | Producto sin `id` | `201`. El frontend vuelve a consultar el listado. |
-| `PATCH /api/products/:id` | Producto sin `id` | `200` o `204`. El frontend vuelve a consultar el listado. |
+| `PATCH /api/products/update/:id` | Producto sin `id` | `200` o `204`. El frontend vuelve a consultar el listado. |
 | `DELETE /api/products/:id` | — | `200` o `204`. El frontend vuelve a consultar el listado. |
 
 El frontend envía `Authorization: Bearer <token>` con todas las solicitudes de productos. Un `401` al gestionar el catálogo cierra la sesión y muestra el login. Para los demás errores, muestra el texto de `message` o `error` si viene en JSON y usa un mensaje propio si falta.
@@ -53,4 +53,4 @@ Ejemplo de producto devuelto por el backend:
 }
 ```
 
-El `id` admite texto (por ejemplo, un ID de Firestore) o número. El formulario envía precio y stock como números, la descripción como texto opcional y muestra precios en ARS. La premisa pide actualizar productos y la tabla de rutas del PDF omite ese endpoint. El frontend propone `PATCH /api/products/:id`. Si tu curso indica `PUT` o tu backend usa otros nombres de campos, ajusta las llamadas en `src/catalog.js` y, si cambia el esquema de los formularios, revisa `src/App.jsx`.
+El `id` admite texto (por ejemplo, un ID de Firestore) o número. El formulario envía precio y stock como números y muestra precios en ARS. En modo API, la descripción es obligatoria al crear un producto. El login en modo API requiere que el backend devuelva el JWT.

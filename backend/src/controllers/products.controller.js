@@ -35,7 +35,7 @@ export const getProductByCategoryController = async (req, res) => {
 
   console.log(productCategory);
 
-  if (product) {
+  if (product.length) {
     //si el servicio a traves del find encuentra un elemento devuelve el objeto del producto
     res.status(200).json(product);
   } else {
@@ -130,7 +130,7 @@ export const updateProductController = async (req, res) => {
   );
 
   return res
-    .status(201)
+    .status(200)
     .json({
       message: `Producto actualizado con éxito.`,
       producto,

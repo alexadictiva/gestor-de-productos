@@ -82,16 +82,26 @@ export async function updateProductModel(
   stock,
   descripcion,
 ) {
+
+  const productos = await getAllProductsModel();  
+
+  
   const productoRef = doc(productsCollection, productId);
   const cambios = {};
-
+  
   if (nombre !== undefined) cambios.nombre = nombre;
   if (categoria !== undefined) cambios.categoria = categoria;
   if (precio !== undefined) cambios.precio = precio;
   if (stock !== undefined) cambios.stock = stock;
   if (descripcion !== undefined) cambios.descripcion = descripcion;
-
+  
   await updateDoc(productoRef, cambios);
+  
+  const producto = productos.filter((product) => {
+    return product.id == productId
+  });
+
+  return producto  
 }
 
 //Método para eliminar un producto de la data

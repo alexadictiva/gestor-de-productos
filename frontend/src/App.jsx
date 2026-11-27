@@ -35,7 +35,7 @@ function Login({ onLogin, message }) {
     setPending(true)
     setError('')
     try {
-      onLogin(await catalog.login({ email: String(fields.get('email') ?? '').trim(), password: fields.get('password') ?? '' }))
+      onLogin(await catalog.login({ user: String(fields.get('user') ?? '').trim(), password: fields.get('password') ?? '' }))
     } catch (failure) {
       setError(failure.message)
     } finally {
@@ -56,7 +56,7 @@ function Login({ onLogin, message }) {
           {(error || message) && <p className="notice" role="alert">{error || message}</p>}
           <form className="space-y-4" onSubmit={submit}>
             {!isDemo && <>
-              <label className="field">Correo electrónico<input name="email" type="email" autoComplete="username" required /></label>
+              <label className="field">Usuario<input name="user" type="text" autoComplete="username" required /></label>
               <label className="field">Contraseña<input name="password" type="password" autoComplete="current-password" required /></label>
             </>}
             <button className="primary w-full" disabled={pending}>{pending ? 'Entrando…' : isDemo ? 'Entrar a la demo' : 'Iniciar sesión'}</button>
@@ -212,6 +212,10 @@ function ProductDialog({ selection, token, onClose, onSaved, onExpired }) {
       setError('Ingresa un nombre y una categoría, un precio válido y un stock entero.')
       return
     }
+    if (!isDemo && action === 'create' && !values.descripcion) {
+      setError('Ingresa una descripción para crear el producto.')
+      return
+    }
     setBusy(true)
     try {
       if (isDelete) await catalog.remove(item.id, token)
@@ -249,7 +253,7 @@ function ProductDialog({ selection, token, onClose, onSaved, onExpired }) {
             {isDelete ? <p className="text-sm wrap-anywhere text-slate-700">¿Quieres eliminar <strong>{item.nombre}</strong> del catálogo? Esta acción es permanente.</p> : (
               <fieldset disabled={busy} className="grid gap-4 sm:grid-cols-2">
                 {productFields.map(({ name, label, ...attributes }) => <label className="field" key={name}>{label}<input name={name} defaultValue={item?.[name] ?? ''} {...attributes} /></label>)}
-                <label className="field sm:col-span-2">Descripción<textarea name="descripcion" rows="3" maxLength="600" defaultValue={item?.descripcion ?? ''} /></label>
+                <label className="field sm:col-span-2">Descripción<textarea name="descripcion" rows="3" maxLength="600" defaultValue={item?.descripcion ?? ''} required={!isDemo && action === 'create'} /></label>
               </fieldset>
             )}
             <div className="mt-6 flex flex-wrap justify-end gap-2">

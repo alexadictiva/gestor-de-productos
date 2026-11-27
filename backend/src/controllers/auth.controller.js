@@ -10,13 +10,13 @@ export const validarUserController = (req, res) => {
     typeof password !== "string" ||
     password.trim() === ""
   ) {
-    return res.status(401).json({ error: 401, message: "Alguno de los campos es invalido." });
+    return res.status(400).json({ error: 401, message: "Alguno de los campos es invalido." });
   }
 
   if (!resultado) {
     return res
       .status(400)
-      .json({ error: "400", message: "Usuario y/o contraseña inválida" });
+      .json({ error: "401", message: "Usuario y/o contraseña inválida" });
   } else {
     return res.status(200).json({ message: "Acceso permitido" });
   }
