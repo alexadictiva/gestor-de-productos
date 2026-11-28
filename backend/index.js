@@ -24,7 +24,7 @@ app.get("/", (req, res, next) => {
 });
 
 app.use("/api/products", productsRoute);
-app.use("/api/auth", authRoute);
+app.use("/auth", authRoute);
 
 //Establece un middleware que maneje las rutas desconocidas, devolviendo el estado 404 y un mensaje.
 app.use((req, res, next) => {

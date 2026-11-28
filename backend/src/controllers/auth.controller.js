@@ -1,23 +1,16 @@
-import { validarUserService } from "./../services/auth.service.js";
-
-export const validarUserController = (req, res) => {
-  const { user, password } = req.body;
-  const resultado = validarUserService(user, password);
-
-  if (
-    typeof user !== "string" ||
-    user.trim() === "" ||
-    typeof password !== "string" ||
-    password.trim() === ""
-  ) {
-    return res.status(400).json({ error: 401, message: "Alguno de los campos es invalido." });
-  }
-
-  if (!resultado) {
-    return res
-      .status(400)
-      .json({ error: "401", message: "Usuario y/o contraseña inválida" });
-  } else {
-    return res.status(200).json({ message: "Acceso permitido" });
-  }
+import { generateToken } from "./../utils/token-generator.js";
+const default_user = {
+  id: 1,
+  email: "user@email.com",
+  password: "strongPass123",
 };
+export async function login(req, res) {
+  const { email, password } = req.body;
+  const user = { id: 1, email };
+  if (email === default_user.email && password === default_user.password) {
+    const token = generateToken(user);
+    res.json({ token });
+  } else {
+    res.sendStatus(401);
+  }
+}
