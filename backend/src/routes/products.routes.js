@@ -1,5 +1,6 @@
 //se import Express
 import express from "express";
+import { authentication } from "./../middleware/authentication.js";
 
 import {
   getAllProductsController,
@@ -27,9 +28,9 @@ router.get("/categoria/:categoria", getProductByCategoryController)
 
 // POST /api/products/create recibe en el cuerpo (body) de la petición la información sobre el nuevo
 // producto para ser guardado en el servicio de datos en la nube.
-router.post("/create", createNewProductController);
+router.post("/create", authentication, createNewProductController);
 
-router.patch("/update/:id", updateProductController)
+router.patch("/update/:id", authentication, updateProductController)
 
 // DELETE /api/products/:id elimina el producto con el ID indicado.
 router.delete("/:id", deleteProductController);

@@ -31,7 +31,7 @@ Cambia el puerto si tu servidor usa otro. Tu API debe permitir el origen real de
 
 | Método y ruta | Cuerpo | Respuesta esperada |
 | --- | --- | --- |
-| `POST /api/auth/login` | `{ "user": "usuario-demo", "password": "..." }` | `200` y `{ "token": "..." }`. También acepta `{ "data": { "token": "..." } }` o un token como cadena JSON. |
+| `POST /auth/login` | `{ "email": "admin@gmail.com", "password": "..." }` | `200` y `{ "token": "..." }`. También acepta `{ "data": { "token": "..." } }` o un token como cadena JSON. |
 | `GET /api/products` | — | `200` y un arreglo de productos, directo o bajo `data`. Usa `[]` si el catálogo está vacío. |
 | `GET /api/products/:id` | — | `200` y un producto, directo o bajo `data`. |
 | `POST /api/products/create` | Producto sin `id` | `201`. El frontend vuelve a consultar el listado. |

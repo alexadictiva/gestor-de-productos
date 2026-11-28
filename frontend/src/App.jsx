@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { catalog, isDemo } from './catalog.js'
 import Icon from './Icon.jsx'
 
-const sessionKey = isDemo ? 'techlab-demo-session' : 'techlab-api-session'
+const sessionKey = isDemo ? 'techlab-demo-session' : 'techlab-jwt-session'
 const money = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 })
 const number = new Intl.NumberFormat('es-AR')
 const productFields = [
@@ -35,7 +35,7 @@ function Login({ onLogin, message }) {
     setPending(true)
     setError('')
     try {
-      onLogin(await catalog.login({ user: String(fields.get('user') ?? '').trim(), password: fields.get('password') ?? '' }))
+      onLogin(await catalog.login({ email: String(fields.get('email') ?? '').trim(), password: fields.get('password') ?? '' }))
     } catch (failure) {
       setError(failure.message)
     } finally {
@@ -56,7 +56,7 @@ function Login({ onLogin, message }) {
           {(error || message) && <p className="notice" role="alert">{error || message}</p>}
           <form className="space-y-4" onSubmit={submit}>
             {!isDemo && <>
-              <label className="field">Usuario<input name="user" type="text" autoComplete="username" required /></label>
+              <label className="field">Correo electrónico<input name="email" type="email" autoComplete="username" required /></label>
               <label className="field">Contraseña<input name="password" type="password" autoComplete="current-password" required /></label>
             </>}
             <button className="primary w-full" disabled={pending}>{pending ? 'Entrando…' : isDemo ? 'Entrar a la demo' : 'Iniciar sesión'}</button>

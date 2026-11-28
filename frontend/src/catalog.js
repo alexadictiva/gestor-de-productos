@@ -1,6 +1,5 @@
 const mode = import.meta.env.VITE_DATA_MODE ?? (import.meta.env.DEV ? 'api' : 'demo')
 export const isDemo = mode === 'demo'
-const localSession = 'local-login-without-token'
 const apiUrl = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/+$/, '')
 const productsPath = '/api/products'
 const demoKey = 'techlab-catalog-demo-v1'
@@ -32,7 +31,7 @@ const errorMessages = {
 
 async function request(path, { method = 'GET', token, body, signal } = {}) {
   const headers = { Accept: 'application/json' }
-  if (token && token !== localSession) headers.Authorization = `Bearer ${token}`
+  if (token) headers.Authorization = `Bearer ${token}`
   if (body !== undefined) headers['Content-Type'] = 'application/json'
   let response
   try {
@@ -83,10 +82,9 @@ function validateProduct(product) {
 export const catalog = {
   async login(credentials) {
     if (isDemo) return 'demo'
-    const result = await request('/api/auth/login', { method: 'POST', body: credentials })
+    const result = await request('/auth/login', { method: 'POST', body: credentials })
     const token = typeof result === 'string' ? result : result?.token
     const normalized = typeof token === 'string' ? token.trim().replace(/^Bearer\s+/i, '') : ''
-    if (!normalized && import.meta.env.DEV && result?.message === 'Acceso permitido') return localSession
     if (!normalized) throw new Error('El login no devolvió un token válido.')
     return normalized
   },
