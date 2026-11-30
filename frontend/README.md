@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ```
 
-Abre [http://localhost:5173](http://localhost:5173). El modo demo trae seis productos de muestra y guarda tus cambios en el navegador. Puedes probar el listado, los filtros, el detalle, la creación, la edición y la eliminación antes de levantar la API.
+Abre [http://localhost:5173](http://localhost:5173). En desarrollo, el catálogo usa la API local por defecto. Para probarlo sin levantar el backend, usa `VITE_DATA_MODE=demo` en `.env.local`. El modo demo trae seis productos de muestra y guarda tus cambios en el navegador.
 
 Para compilar el frontend, ejecuta `npm run build` dentro de `frontend`.
 
